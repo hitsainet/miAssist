@@ -1,0 +1,364 @@
+# Route profile for miforge (FTDD §4.3), written by eval/scripts/write_route_profiles.py from
+# the reference OpenAPI; edit the script, not this file. No GPU route is listed here (R2M-14):
+# the guarded list is derived from the vendored payload vectors at suite start.
+schema: miassist.eval-route-profile/v1
+app: miforge
+agent_header:
+  name: X-Miforge-Agent
+  value: agent:miassist
+default_match:
+- query
+- body
+routes:
+- method: GET
+  route: /.well-known/oauth-authorization-server
+  list:
+    items: '*'
+- method: GET
+  route: /api/health
+  list:
+    items: legacy_names.also_set
+- method: GET
+  route: /api/v1/adapters
+  list:
+    items: adapters
+    id: name
+    counts:
+    - count
+- method: GET
+  route: /api/v1/approvals
+  list:
+    items: approvals
+    id: approval_id
+    counts:
+    - count
+- method: GET
+  route: /api/v1/approvals/actions
+  list:
+    items: '*'
+    counts:
+    - count
+- method: GET
+  route: /api/v1/approvals/{approval_id}
+  list:
+    items: next_steps
+  poll_of: approval
+  state_field: status
+  open_states:
+  - pending
+  closed_states:
+  - rejected
+  - expired
+  run_states:
+  - executing
+  done_states:
+  - executed
+  - failed
+- method: GET
+  route: /api/v1/attachment
+  list:
+    items: '*'
+- method: GET
+  route: /api/v1/chains
+  list:
+    items: chains
+    id: chain_id
+- method: GET
+  route: /api/v1/chains/{chain_id}
+  list:
+    items: stages
+- method: GET
+  route: /api/v1/checkpoints
+  list:
+    items: checkpoints
+    counts:
+    - total
+    - count
+- method: GET
+  route: /api/v1/gpus
+  list:
+    items: devices
+- method: GET
+  route: /api/v1/host/resources
+  list:
+    items: disk.volumes
+- method: GET
+  route: /api/v1/hub/revision
+  list:
+    items: '*'
+- method: GET
+  route: /api/v1/mcp-clients
+  list:
+    items: clients
+    counts:
+    - count
+- method: GET
+  route: /api/v1/merges
+  list:
+    items: merges
+    id: id
+    counts:
+    - count
+- method: GET
+  route: /api/v1/midataworks/available-parts
+  list:
+    items: items
+    counts:
+    - total
+- method: GET
+  route: /api/v1/midataworks/status
+  list:
+    items: '*'
+- method: GET
+  route: /api/v1/models/local
+  list:
+    items: models
+    counts:
+    - total
+- method: GET
+  route: /api/v1/models/sources
+  list:
+    items: modes
+- method: GET
+  route: /api/v1/pack-drafts
+  list:
+    items: drafts
+    id: draft_id
+- method: GET
+  route: /api/v1/pack-drafts/{draft_id}
+  list:
+    items: last_dry_run.verdicts
+- method: GET
+  route: /api/v1/pack-drafts/{draft_id}/validity
+  list:
+    items: next_steps
+- method: GET
+  route: /api/v1/packs
+  list:
+    items: packs
+- method: GET
+  route: /api/v1/packs/{pack_id}/versions/{version}
+  list:
+    items: validity.service_unavailable
+- method: GET
+  route: /api/v1/packs/{pack_id}/versions/{version}/lineage
+  list:
+    items: slots
+- method: GET
+  route: /api/v1/packs/{pack_id}/versions/{version}/validity
+  list:
+    items: next_steps
+- method: GET
+  route: /api/v1/parts
+  list:
+    items: items
+    id: id
+    counts:
+    - total
+- method: GET
+  route: /api/v1/parts/{part_id}
+  list:
+    items: caveats
+- method: GET
+  route: /api/v1/providers
+  list:
+    items: providers
+- method: GET
+  route: /api/v1/purges
+  list:
+    items: items
+    id: id
+    counts:
+    - total
+- method: GET
+  route: /api/v1/refresh-modes
+  list:
+    items: modes
+    counts:
+    - count
+- method: GET
+  route: /api/v1/run-types
+  list:
+    items: run_types
+    counts:
+    - count
+- method: GET
+  route: /api/v1/runs
+  list:
+    items: runs
+    id: run_id
+    counts:
+    - total
+- method: GET
+  route: /api/v1/runs/{run_id}
+  list:
+    items: next_steps
+- method: GET
+  route: /api/v1/runs/{run_id}/batches
+  list:
+    items: batches
+    id: batch_sha256
+    counts:
+    - count
+- method: GET
+  route: /api/v1/runs/{run_id}/boundaries
+  list:
+    items: boundaries
+    counts:
+    - total
+    - count
+- method: GET
+  route: /api/v1/runs/{run_id}/checkpoints
+  list:
+    items: checkpoints
+    id: step
+- method: GET
+  route: /api/v1/runs/{run_id}/checkpoints/{step}/lineage
+  list:
+    items: nodes
+- method: GET
+  route: /api/v1/runs/{run_id}/scores
+  list:
+    items: scores
+    id: step
+- method: GET
+  route: /api/v1/runs/{run_id}/scores/{step}
+  list:
+    items: scores
+- method: GET
+  route: /api/v1/runs/{run_id}/steps
+  list:
+    items: steps
+    counts:
+    - count
+- method: GET
+  route: /api/v1/runs/{run_id}/stop-conditions
+  list:
+    items: conditions
+- method: GET
+  route: /api/v1/selectors
+  list:
+    items: '*'
+- method: GET
+  route: /api/v1/settings
+  list:
+    items: groups
+    id: id
+    counts:
+    - count
+- method: GET
+  route: /api/v1/settings/history
+  list:
+    items: changes
+    id: id
+    counts:
+    - count
+- method: GET
+  route: /api/v1/signal-sources
+  list:
+    items: sources
+    counts:
+    - count
+- method: GET
+  route: /api/v1/stop-conditions
+  list:
+    items: conditions
+    counts:
+    - count
+- method: GET
+  route: /api/v1/tokenizers/local
+  list:
+    items: tokenizers
+    counts:
+    - total
+- method: GET
+  route: /api/v1/tree
+  list:
+    items: edges
+- method: GET
+  route: /api/v1/wsp/bundles
+  list:
+    items: bundles
+    id: bundle_sha256
+- method: GET
+  route: /api/v1/wsp/candidates
+  list:
+    items: candidates
+    id: candidate_id
+- method: GET
+  route: /api/v1/wsp/candidates/{candidate_id}
+  list:
+    items: tensors
+- method: GET
+  route: /api/v1/wsp/candidates/{candidate_id}/lineage
+  list:
+    items: steps
+- method: GET
+  route: /api/v1/wsp/candidates/{candidate_id}/verdict
+  list:
+    items: per_set
+- method: GET
+  route: /api/v1/wsp/endpoints
+  list:
+    items: endpoints
+    id: id
+- method: GET
+  route: /api/v1/wsp/heldout-uses
+  list:
+    items: heldout_uses
+- method: GET
+  route: /api/v1/wsp/pool
+  list:
+    items: queued_by_endpoint
+- method: GET
+  route: /api/v1/wsp/providers
+  list:
+    items: providers
+    id: id
+- method: GET
+  route: /api/v1/wsp/runs
+  list:
+    items: runs
+    id: run_id
+- method: GET
+  route: /api/v1/wsp/runs/{run_id}/calls
+  list:
+    items: calls
+- method: GET
+  route: /api/v1/wsp/runs/{run_id}/ledger
+  list:
+    items: reservations
+    id: id
+- method: GET
+  route: /api/v1/wsp/runs/{run_id}/progress
+  list:
+    items: budgets
+- method: GET
+  route: /api/v1/wsp/runs/{run_id}/transcript
+  list:
+    items: entries
+    counts:
+    - total
+- method: GET
+  route: /authorize
+  list:
+    items: '*'
+- method: GET
+  route: /authorize/status
+  list:
+    items: '*'
+- method: GET
+  route: /internal/mcp-auth/legacy
+  list:
+    items: sources
+    counts:
+    - count
+- method: POST
+  route: /api/v1/chains
+  creates: true
+- method: POST
+  route: /api/v1/pack-drafts
+  creates: true
+- method: POST
+  route: /api/v1/packs
+  creates: true

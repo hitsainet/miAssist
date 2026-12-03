@@ -1,0 +1,2696 @@
+{
+ "app": "miforge",
+ "commit": "fd3f0300",
+ "paths": {
+  "/api/health": {
+   "get": {
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "description": "``api/health.py:get_health`` (``health_payload``).",
+         "properties": {
+          "degraded_dependencies": {
+           "items": {
+            "type": "string"
+           },
+           "title": "Degraded Dependencies",
+           "type": "array"
+          },
+          "dependencies": {
+           "description": "``api/health.py:DEPENDENCY_PROBES``: the required dependencies, each probed separately.",
+           "properties": {
+            "postgres": {
+             "description": "``api/health.py:_probe_postgres`` / ``_probe_redis`` / ``_probe_within_deadline``.",
+             "properties": {
+              "detail": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Detail"
+              },
+              "status": {
+               "title": "Status",
+               "type": "string"
+              }
+             },
+             "required": [
+              "status",
+              "detail"
+             ],
+             "title": "HealthDependency",
+             "type": "object"
+            },
+            "redis": {
+             "description": "``api/health.py:_probe_postgres`` / ``_probe_redis`` / ``_probe_within_deadline``.",
+             "properties": {
+              "detail": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Detail"
+              },
+              "status": {
+               "title": "Status",
+               "type": "string"
+              }
+             },
+             "required": [
+              "status",
+              "detail"
+             ],
+             "title": "HealthDependency",
+             "type": "object"
+            }
+           },
+           "required": [
+            "postgres",
+            "redis"
+           ],
+           "title": "HealthDependencies",
+           "type": "object"
+          },
+          "environment": {
+           "title": "Environment",
+           "type": "string"
+          },
+          "integrations": {
+           "description": "``core/config.py:Settings.configured_integrations``: every optional integration by name.",
+           "properties": {
+            "activation_source": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            },
+            "midataworks": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            },
+            "millm": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            },
+            "miworkbench": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            },
+            "wsp": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            }
+           },
+           "required": [
+            "millm",
+            "midataworks",
+            "activation_source",
+            "wsp",
+            "miworkbench"
+           ],
+           "title": "HealthIntegrations",
+           "type": "object"
+          },
+          "legacy_names": {
+           "description": "``services/legacy_names/store.py:block``: exactly four lists, each sorted by ``old``.",
+           "properties": {
+            "also_set": {
+             "items": {
+              "description": "``services/legacy_names/store.py:block``: an ``also_set``/``conflicts``/``retired_but_set``\nentry.",
+              "properties": {
+               "new": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "New"
+               },
+               "old": {
+                "title": "Old",
+                "type": "string"
+               }
+              },
+              "required": [
+               "old",
+               "new"
+              ],
+              "title": "HealthLegacyName",
+              "type": "object"
+             },
+             "title": "Also Set",
+             "type": "array"
+            },
+            "conflicts": {
+             "items": {
+              "description": "``services/legacy_names/store.py:block``: an ``also_set``/``conflicts``/``retired_but_set``\nentry.",
+              "properties": {
+               "new": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "New"
+               },
+               "old": {
+                "title": "Old",
+                "type": "string"
+               }
+              },
+              "required": [
+               "old",
+               "new"
+              ],
+              "title": "HealthLegacyName",
+              "type": "object"
+             },
+             "title": "Conflicts",
+             "type": "array"
+            },
+            "in_use": {
+             "items": {
+              "description": "``services/legacy_names/store.py:block``: an ``in_use`` entry.",
+              "properties": {
+               "kind": {
+                "title": "Kind",
+                "type": "string"
+               },
+               "last_seen": {
+                "title": "Last Seen",
+                "type": "string"
+               },
+               "new": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "New"
+               },
+               "old": {
+                "title": "Old",
+                "type": "string"
+               }
+              },
+              "required": [
+               "kind",
+               "old",
+               "new",
+               "last_seen"
+              ],
+              "title": "HealthLegacyNameInUse",
+              "type": "object"
+             },
+             "title": "In Use",
+             "type": "array"
+            },
+            "retired_but_set": {
+             "items": {
+              "description": "``services/legacy_names/store.py:block``: an ``also_set``/``conflicts``/``retired_but_set``\nentry.",
+              "properties": {
+               "new": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "New"
+               },
+               "old": {
+                "title": "Old",
+                "type": "string"
+               }
+              },
+              "required": [
+               "old",
+               "new"
+              ],
+              "title": "HealthLegacyName",
+              "type": "object"
+             },
+             "title": "Retired But Set",
+             "type": "array"
+            }
+           },
+           "required": [
+            "in_use",
+            "also_set",
+            "conflicts",
+            "retired_but_set"
+           ],
+           "title": "HealthLegacyNames",
+           "type": "object"
+          },
+          "legacy_names_meta": {
+           "description": "``services/legacy_names/store.py:meta``.",
+           "properties": {
+            "error": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "title": "Error"
+            },
+            "in_use_window_hours": {
+             "title": "In Use Window Hours",
+             "type": "integer"
+            }
+           },
+           "required": [
+            "error",
+            "in_use_window_hours"
+           ],
+           "title": "HealthLegacyNamesMeta",
+           "type": "object"
+          },
+          "status": {
+           "title": "Status",
+           "type": "string"
+          },
+          "unconfigured_integrations": {
+           "items": {
+            "type": "string"
+           },
+           "title": "Unconfigured Integrations",
+           "type": "array"
+          }
+         },
+         "required": [
+          "status",
+          "environment",
+          "dependencies",
+          "integrations",
+          "unconfigured_integrations",
+          "degraded_dependencies",
+          "legacy_names",
+          "legacy_names_meta"
+         ],
+         "title": "Response Get Health Api Health Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "``api/health.py:get_health`` (``health_payload``).",
+         "properties": {
+          "degraded_dependencies": {
+           "items": {
+            "type": "string"
+           },
+           "title": "Degraded Dependencies",
+           "type": "array"
+          },
+          "dependencies": {
+           "description": "``api/health.py:DEPENDENCY_PROBES``: the required dependencies, each probed separately.",
+           "properties": {
+            "postgres": {
+             "description": "``api/health.py:_probe_postgres`` / ``_probe_redis`` / ``_probe_within_deadline``.",
+             "properties": {
+              "detail": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Detail"
+              },
+              "status": {
+               "title": "Status",
+               "type": "string"
+              }
+             },
+             "required": [
+              "status",
+              "detail"
+             ],
+             "title": "HealthDependency",
+             "type": "object"
+            },
+            "redis": {
+             "description": "``api/health.py:_probe_postgres`` / ``_probe_redis`` / ``_probe_within_deadline``.",
+             "properties": {
+              "detail": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Detail"
+              },
+              "status": {
+               "title": "Status",
+               "type": "string"
+              }
+             },
+             "required": [
+              "status",
+              "detail"
+             ],
+             "title": "HealthDependency",
+             "type": "object"
+            }
+           },
+           "required": [
+            "postgres",
+            "redis"
+           ],
+           "title": "HealthDependencies",
+           "type": "object"
+          },
+          "environment": {
+           "title": "Environment",
+           "type": "string"
+          },
+          "integrations": {
+           "description": "``core/config.py:Settings.configured_integrations``: every optional integration by name.",
+           "properties": {
+            "activation_source": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            },
+            "midataworks": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            },
+            "millm": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            },
+            "miworkbench": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            },
+            "wsp": {
+             "description": "``api/health.py:health_payload``: one optional integration, configured or not.",
+             "properties": {
+              "capabilities_unavailable": {
+               "items": {
+                "type": "string"
+               },
+               "title": "Capabilities Unavailable",
+               "type": "array"
+              },
+              "code": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "title": "Code"
+              },
+              "configured": {
+               "title": "Configured",
+               "type": "boolean"
+              }
+             },
+             "required": [
+              "configured",
+              "code",
+              "capabilities_unavailable"
+             ],
+             "title": "HealthIntegration",
+             "type": "object"
+            }
+           },
+           "required": [
+            "millm",
+            "midataworks",
+            "activation_source",
+            "wsp",
+            "miworkbench"
+           ],
+           "title": "HealthIntegrations",
+           "type": "object"
+          },
+          "legacy_names": {
+           "description": "``services/legacy_names/store.py:block``: exactly four lists, each sorted by ``old``.",
+           "properties": {
+            "also_set": {
+             "items": {
+              "description": "``services/legacy_names/store.py:block``: an ``also_set``/``conflicts``/``retired_but_set``\nentry.",
+              "properties": {
+               "new": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "New"
+               },
+               "old": {
+                "title": "Old",
+                "type": "string"
+               }
+              },
+              "required": [
+               "old",
+               "new"
+              ],
+              "title": "HealthLegacyName",
+              "type": "object"
+             },
+             "title": "Also Set",
+             "type": "array"
+            },
+            "conflicts": {
+             "items": {
+              "description": "``services/legacy_names/store.py:block``: an ``also_set``/``conflicts``/``retired_but_set``\nentry.",
+              "properties": {
+               "new": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "New"
+               },
+               "old": {
+                "title": "Old",
+                "type": "string"
+               }
+              },
+              "required": [
+               "old",
+               "new"
+              ],
+              "title": "HealthLegacyName",
+              "type": "object"
+             },
+             "title": "Conflicts",
+             "type": "array"
+            },
+            "in_use": {
+             "items": {
+              "description": "``services/legacy_names/store.py:block``: an ``in_use`` entry.",
+              "properties": {
+               "kind": {
+                "title": "Kind",
+                "type": "string"
+               },
+               "last_seen": {
+                "title": "Last Seen",
+                "type": "string"
+               },
+               "new": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "New"
+               },
+               "old": {
+                "title": "Old",
+                "type": "string"
+               }
+              },
+              "required": [
+               "kind",
+               "old",
+               "new",
+               "last_seen"
+              ],
+              "title": "HealthLegacyNameInUse",
+              "type": "object"
+             },
+             "title": "In Use",
+             "type": "array"
+            },
+            "retired_but_set": {
+             "items": {
+              "description": "``services/legacy_names/store.py:block``: an ``also_set``/``conflicts``/``retired_but_set``\nentry.",
+              "properties": {
+               "new": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "New"
+               },
+               "old": {
+                "title": "Old",
+                "type": "string"
+               }
+              },
+              "required": [
+               "old",
+               "new"
+              ],
+              "title": "HealthLegacyName",
+              "type": "object"
+             },
+             "title": "Retired But Set",
+             "type": "array"
+            }
+           },
+           "required": [
+            "in_use",
+            "also_set",
+            "conflicts",
+            "retired_but_set"
+           ],
+           "title": "HealthLegacyNames",
+           "type": "object"
+          },
+          "legacy_names_meta": {
+           "description": "``services/legacy_names/store.py:meta``.",
+           "properties": {
+            "error": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "title": "Error"
+            },
+            "in_use_window_hours": {
+             "title": "In Use Window Hours",
+             "type": "integer"
+            }
+           },
+           "required": [
+            "error",
+            "in_use_window_hours"
+           ],
+           "title": "HealthLegacyNamesMeta",
+           "type": "object"
+          },
+          "status": {
+           "title": "Status",
+           "type": "string"
+          },
+          "unconfigured_integrations": {
+           "items": {
+            "type": "string"
+           },
+           "title": "Unconfigured Integrations",
+           "type": "array"
+          }
+         },
+         "required": [
+          "status",
+          "environment",
+          "dependencies",
+          "integrations",
+          "unconfigured_integrations",
+          "degraded_dependencies",
+          "legacy_names",
+          "legacy_names_meta"
+         ],
+         "title": "HealthGetHealthAnswer",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
+  "/api/v1/approvals": {
+   "get": {
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 16,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 500,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Only approvals whose stored request carries this caller_ref: the value the caller sent, so a protocol test's approval is found by the caller's own part (CLR-4).",
+      "in": "query",
+      "name": "caller_ref",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 128,
+         "minLength": 1,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Only approvals whose stored request carries this caller_ref: the value the caller sent, so a protocol test's approval is found by the caller's own part (CLR-4).",
+       "title": "Caller Ref"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "``api/v1/endpoints/approvals.py:list_approvals``: the documentation twin of\n``schemas/approvals.py:ApprovalList`` (021 FT2).",
+         "properties": {
+          "approvals": {
+           "items": {
+            "description": "``services/approval_service.py:as_payload`` plus ``approval``: one approval on the wire. The\ndocumentation twin of ``schemas/approvals.py:ApprovalView`` (021 FT2), which stays the enforced\nmodel of the approval reads and decisions.",
+            "properties": {
+             "action": {
+              "title": "Action",
+              "type": "string"
+             },
+             "approval": {
+              "description": "``services/result_language.py:approval_view``: the suite's ``approval`` object.",
+              "properties": {
+               "action": {
+                "title": "Action",
+                "type": "string"
+               },
+               "decide_in": {
+                "title": "Decide In",
+                "type": "string"
+               },
+               "expires_at": {
+                "title": "Expires At",
+                "type": "string"
+               },
+               "id": {
+                "pattern": "^apr_[0-9a-f]{32}$",
+                "title": "Id",
+                "type": "string",
+                "x-code-set": "models.approval.APPROVAL_ID_PATTERN"
+               },
+               "reason": {
+                "anyOf": [
+                 {
+                  "type": "string"
+                 },
+                 {
+                  "type": "null"
+                 }
+                ],
+                "title": "Reason"
+               },
+               "status": {
+                "enum": [
+                 "pending",
+                 "executing",
+                 "executed",
+                 "failed",
+                 "rejected",
+                 "expired"
+                ],
+                "title": "Status",
+                "type": "string",
+                "x-code-set": "services.result_language.contract_status"
+               },
+               "summary": {
+                "title": "Summary",
+                "type": "string"
+               },
+               "then": {
+                "title": "Then",
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "status",
+               "decide_in",
+               "then",
+               "summary",
+               "action",
+               "expires_at",
+               "reason"
+              ],
+              "title": "ApproveBatchApprovalObject",
+              "type": "object"
+             },
+             "approval_id": {
+              "pattern": "^apr_[0-9a-f]{32}$",
+              "title": "Approval Id",
+              "type": "string",
+              "x-code-set": "models.approval.APPROVAL_ID_PATTERN"
+             },
+             "batch_id": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Batch Id"
+             },
+             "created_at": {
+              "title": "Created At",
+              "type": "string"
+             },
+             "decided_at": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Decided At"
+             },
+             "decided_by": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Decided By"
+             },
+             "error": {
+              "anyOf": [
+               {
+                "description": "``core/errors.py:Refusal.envelope`` ``error`` (or ``services/approval_service.py``'s\n``execution_failed``): why a request failed.",
+                "properties": {
+                 "code": {
+                  "title": "Code",
+                  "type": "string"
+                 },
+                 "details": {
+                  "anyOf": [
+                   {
+                    "additionalProperties": {},
+                    "type": "object"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ],
+                  "description": "Absent from a stored error written without it (an older or hand-made row).",
+                  "title": "Details",
+                  "x-free-form": "the refusal's facts, which each refusal names",
+                  "x-may-be-absent": true
+                 },
+                 "message": {
+                  "title": "Message",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "code",
+                 "message"
+                ],
+                "title": "ApproveBatchError",
+                "type": "object"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "expires_at": {
+              "title": "Expires At",
+              "type": "string"
+             },
+             "next_steps": {
+              "anyOf": [
+               {
+                "items": {
+                 "description": "One ``next_steps`` item (``services/next_step.py`` ``next_for``): the tool to call next.",
+                 "properties": {
+                  "args": {
+                   "additionalProperties": {},
+                   "title": "Args",
+                   "type": "object",
+                   "x-free-form": "the tool's arguments, as that tool takes them"
+                  },
+                  "tool": {
+                   "description": "A miForge MCP tool name (forge_*).",
+                   "title": "Tool",
+                   "type": "string"
+                  },
+                  "why": {
+                   "description": "Why this call is next (1 - 300 characters).",
+                   "title": "Why",
+                   "type": "string"
+                  }
+                 },
+                 "required": [
+                  "tool",
+                  "args",
+                  "why"
+                 ],
+                 "title": "NextStep",
+                 "type": "object"
+                },
+                "type": "array"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Sent by GET /approvals/{approval_id} while the request still waits.",
+              "title": "Next Steps",
+              "x-may-be-absent": true
+             },
+             "payload": {
+              "additionalProperties": {},
+              "title": "Payload",
+              "type": "object",
+              "x-free-form": "the stored request (its path, query and body values), as the caller sent it"
+             },
+             "reason": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Reason"
+             },
+             "request_digest": {
+              "title": "Request Digest",
+              "type": "string"
+             },
+             "requested_by": {
+              "title": "Requested By",
+              "type": "string"
+             },
+             "result": {
+              "description": "What the executed request answered (jsonable-encoded; {status_code} for a route that answers no body), or null when it did not execute. Checked by `action` in its history form (the contract's description says why).",
+              "x-history-form": true
+             },
+             "status": {
+              "enum": [
+               "pending",
+               "executing",
+               "executed",
+               "rejected",
+               "expired",
+               "failed"
+              ],
+              "title": "Status",
+              "type": "string",
+              "x-code-set": "models.approval.APPROVAL_STATUSES"
+             },
+             "summary": {
+              "additionalProperties": {},
+              "title": "Summary",
+              "type": "object",
+              "x-free-form": "the summary the gate's summariser built for the operator; its keys depend on the action"
+             }
+            },
+            "required": [
+             "approval_id",
+             "action",
+             "status",
+             "summary",
+             "payload",
+             "request_digest",
+             "requested_by",
+             "decided_by",
+             "reason",
+             "batch_id",
+             "error",
+             "created_at",
+             "decided_at",
+             "expires_at",
+             "approval"
+            ],
+            "title": "ApprovalViewDoc",
+            "type": "object"
+           },
+           "title": "Approvals",
+           "type": "array"
+          },
+          "count": {
+           "title": "Count",
+           "type": "integer"
+          },
+          "limit": {
+           "title": "Limit",
+           "type": "integer"
+          },
+          "pending": {
+           "title": "Pending",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "approvals",
+          "count",
+          "pending",
+          "limit"
+         ],
+         "title": "ApprovalListDoc",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "detail": {
+           "items": {
+            "properties": {
+             "ctx": {
+              "title": "Context",
+              "type": "object"
+             },
+             "input": {
+              "title": "Input"
+             },
+             "loc": {
+              "items": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "integer"
+                }
+               ]
+              },
+              "title": "Location",
+              "type": "array"
+             },
+             "msg": {
+              "title": "Message",
+              "type": "string"
+             },
+             "type": {
+              "title": "Error Type",
+              "type": "string"
+             }
+            },
+            "required": [
+             "loc",
+             "msg",
+             "type"
+            ],
+            "title": "ValidationError",
+            "type": "object"
+           },
+           "title": "Detail",
+           "type": "array"
+          }
+         },
+         "title": "HTTPValidationError",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    }
+   }
+  },
+  "/api/v1/approvals/{approval_id}": {
+   "get": {
+    "parameters": [
+     {
+      "in": "path",
+      "name": "approval_id",
+      "required": true,
+      "schema": {
+       "title": "Approval Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "``services/approval_service.py:as_payload`` plus ``approval``: one approval on the wire. The\ndocumentation twin of ``schemas/approvals.py:ApprovalView`` (021 FT2), which stays the enforced\nmodel of the approval reads and decisions.",
+         "properties": {
+          "action": {
+           "title": "Action",
+           "type": "string"
+          },
+          "approval": {
+           "description": "``services/result_language.py:approval_view``: the suite's ``approval`` object.",
+           "properties": {
+            "action": {
+             "title": "Action",
+             "type": "string"
+            },
+            "decide_in": {
+             "title": "Decide In",
+             "type": "string"
+            },
+            "expires_at": {
+             "title": "Expires At",
+             "type": "string"
+            },
+            "id": {
+             "pattern": "^apr_[0-9a-f]{32}$",
+             "title": "Id",
+             "type": "string",
+             "x-code-set": "models.approval.APPROVAL_ID_PATTERN"
+            },
+            "reason": {
+             "anyOf": [
+              {
+               "type": "string"
+              },
+              {
+               "type": "null"
+              }
+             ],
+             "title": "Reason"
+            },
+            "status": {
+             "enum": [
+              "pending",
+              "executing",
+              "executed",
+              "failed",
+              "rejected",
+              "expired"
+             ],
+             "title": "Status",
+             "type": "string",
+             "x-code-set": "services.result_language.contract_status"
+            },
+            "summary": {
+             "title": "Summary",
+             "type": "string"
+            },
+            "then": {
+             "title": "Then",
+             "type": "string"
+            }
+           },
+           "required": [
+            "id",
+            "status",
+            "decide_in",
+            "then",
+            "summary",
+            "action",
+            "expires_at",
+            "reason"
+           ],
+           "title": "ApproveBatchApprovalObject",
+           "type": "object"
+          },
+          "approval_id": {
+           "pattern": "^apr_[0-9a-f]{32}$",
+           "title": "Approval Id",
+           "type": "string",
+           "x-code-set": "models.approval.APPROVAL_ID_PATTERN"
+          },
+          "batch_id": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "title": "Batch Id"
+          },
+          "created_at": {
+           "title": "Created At",
+           "type": "string"
+          },
+          "decided_at": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "title": "Decided At"
+          },
+          "decided_by": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "title": "Decided By"
+          },
+          "error": {
+           "anyOf": [
+            {
+             "description": "``core/errors.py:Refusal.envelope`` ``error`` (or ``services/approval_service.py``'s\n``execution_failed``): why a request failed.",
+             "properties": {
+              "code": {
+               "title": "Code",
+               "type": "string"
+              },
+              "details": {
+               "anyOf": [
+                {
+                 "additionalProperties": {},
+                 "type": "object"
+                },
+                {
+                 "type": "null"
+                }
+               ],
+               "description": "Absent from a stored error written without it (an older or hand-made row).",
+               "title": "Details",
+               "x-free-form": "the refusal's facts, which each refusal names",
+               "x-may-be-absent": true
+              },
+              "message": {
+               "title": "Message",
+               "type": "string"
+              }
+             },
+             "required": [
+              "code",
+              "message"
+             ],
+             "title": "ApproveBatchError",
+             "type": "object"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "expires_at": {
+           "title": "Expires At",
+           "type": "string"
+          },
+          "next_steps": {
+           "anyOf": [
+            {
+             "items": {
+              "description": "One ``next_steps`` item (``services/next_step.py`` ``next_for``): the tool to call next.",
+              "properties": {
+               "args": {
+                "additionalProperties": {},
+                "title": "Args",
+                "type": "object",
+                "x-free-form": "the tool's arguments, as that tool takes them"
+               },
+               "tool": {
+                "description": "A miForge MCP tool name (forge_*).",
+                "title": "Tool",
+                "type": "string"
+               },
+               "why": {
+                "description": "Why this call is next (1 - 300 characters).",
+                "title": "Why",
+                "type": "string"
+               }
+              },
+              "required": [
+               "tool",
+               "args",
+               "why"
+              ],
+              "title": "NextStep",
+              "type": "object"
+             },
+             "type": "array"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "description": "Sent by GET /approvals/{approval_id} while the request still waits.",
+           "title": "Next Steps",
+           "x-may-be-absent": true
+          },
+          "payload": {
+           "additionalProperties": {},
+           "title": "Payload",
+           "type": "object",
+           "x-free-form": "the stored request (its path, query and body values), as the caller sent it"
+          },
+          "reason": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "title": "Reason"
+          },
+          "request_digest": {
+           "title": "Request Digest",
+           "type": "string"
+          },
+          "requested_by": {
+           "title": "Requested By",
+           "type": "string"
+          },
+          "result": {
+           "description": "What the executed request answered (jsonable-encoded; {status_code} for a route that answers no body), or null when it did not execute. Checked by `action` in its history form (the contract's description says why).",
+           "x-history-form": true
+          },
+          "status": {
+           "enum": [
+            "pending",
+            "executing",
+            "executed",
+            "rejected",
+            "expired",
+            "failed"
+           ],
+           "title": "Status",
+           "type": "string",
+           "x-code-set": "models.approval.APPROVAL_STATUSES"
+          },
+          "summary": {
+           "additionalProperties": {},
+           "title": "Summary",
+           "type": "object",
+           "x-free-form": "the summary the gate's summariser built for the operator; its keys depend on the action"
+          }
+         },
+         "required": [
+          "approval_id",
+          "action",
+          "status",
+          "summary",
+          "payload",
+          "request_digest",
+          "requested_by",
+          "decided_by",
+          "reason",
+          "batch_id",
+          "error",
+          "created_at",
+          "decided_at",
+          "expires_at",
+          "approval"
+         ],
+         "title": "ApprovalViewDoc",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "detail": {
+           "items": {
+            "properties": {
+             "ctx": {
+              "title": "Context",
+              "type": "object"
+             },
+             "input": {
+              "title": "Input"
+             },
+             "loc": {
+              "items": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "integer"
+                }
+               ]
+              },
+              "title": "Location",
+              "type": "array"
+             },
+             "msg": {
+              "title": "Message",
+              "type": "string"
+             },
+             "type": {
+              "title": "Error Type",
+              "type": "string"
+             }
+            },
+            "required": [
+             "loc",
+             "msg",
+             "type"
+            ],
+            "title": "ValidationError",
+            "type": "object"
+           },
+           "title": "Detail",
+           "type": "array"
+          }
+         },
+         "title": "HTTPValidationError",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    }
+   }
+  },
+  "/api/v1/checkpoints": {
+   "get": {
+    "parameters": [
+     {
+      "in": "query",
+      "name": "run_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Run Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "domain",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Domain"
+      }
+     },
+     {
+      "in": "query",
+      "name": "base_model",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Base Model"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "maximum": 1000,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "description": "``GET /api/v1/checkpoints`` (``api/v1/endpoints/checkpoints.py:list_all_checkpoints``).",
+         "properties": {
+          "checkpoints": {
+           "items": {
+            "description": "One indexed checkpoint (``services/reindex.py:_checkpoint_payload``).",
+            "properties": {
+             "base_model": {
+              "title": "Base Model",
+              "type": "string"
+             },
+             "created_at": {
+              "title": "Created At",
+              "type": "string"
+             },
+             "domain": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Domain"
+             },
+             "domain_display": {
+              "title": "Domain Display",
+              "type": "string"
+             },
+             "domain_state": {
+              "title": "Domain State",
+              "type": "string"
+             },
+             "grader_hash": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Grader Hash"
+             },
+             "manifest_sha256": {
+              "title": "Manifest Sha256",
+              "type": "string"
+             },
+             "merged_adapter": {
+              "anyOf": [
+               {
+                "description": "A manifest's merged adapter, passed through\n(``checkpoint-manifest-v1.json#/$defs/MergedAdapter``).",
+                "properties": {
+                 "manifest_sha256": {
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ],
+                  "description": "Not required by the manifest schema.",
+                  "title": "Manifest Sha256",
+                  "x-may-be-absent": true
+                 },
+                 "name": {
+                  "title": "Name",
+                  "type": "string"
+                 },
+                 "step": {
+                  "title": "Step",
+                  "type": "integer"
+                 }
+                },
+                "required": [
+                 "name",
+                 "step"
+                ],
+                "title": "CheckpointMergedAdapter",
+                "type": "object"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "name": {
+              "title": "Name",
+              "type": "string"
+             },
+             "optimizer": {
+              "anyOf": [
+               {
+                "description": "A manifest's optimizer identity, passed through\n(``checkpoint-manifest-v1.json#/$defs/OptimizerIdentity``).",
+                "properties": {
+                 "config_hash": {
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ],
+                  "description": "Not required by the manifest schema.",
+                  "title": "Config Hash",
+                  "x-may-be-absent": true
+                 },
+                 "name": {
+                  "title": "Name",
+                  "type": "string"
+                 },
+                 "state": {
+                  "title": "State",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "name",
+                 "state"
+                ],
+                "title": "CheckpointOptimizerIdentity",
+                "type": "object"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "parent": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Parent"
+             },
+             "path": {
+              "title": "Path",
+              "type": "string"
+             },
+             "retention": {
+              "anyOf": [
+               {
+                "description": "A ``ScoreRecord`` as a checkpoint manifest recorded it, passed through\n(``checkpoint-manifest-v1.json#/$defs/ScoreRecord``; ``services/reindex.py``,\n``services/checkpoints/lineage.py:_node``, ``services/tree.py:_test_record``).",
+                "properties": {
+                 "floor": {
+                  "anyOf": [
+                   {
+                    "type": "number"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ],
+                  "description": "Not required by the manifest schema.",
+                  "title": "Floor",
+                  "x-may-be-absent": true
+                 },
+                 "n": {
+                  "title": "N",
+                  "type": "integer"
+                 },
+                 "provider": {
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ],
+                  "description": "Not required by the manifest schema.",
+                  "title": "Provider",
+                  "x-may-be-absent": true
+                 },
+                 "score": {
+                  "title": "Score",
+                  "type": "number"
+                 },
+                 "set": {
+                  "title": "Set",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "set",
+                 "score",
+                 "n"
+                ],
+                "title": "CheckpointScoreRecord",
+                "type": "object"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "run_id": {
+              "title": "Run Id",
+              "type": "string"
+             },
+             "selector_hash": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Selector Hash"
+             },
+             "signal_source": {
+              "title": "Signal Source",
+              "type": "string"
+             },
+             "step": {
+              "title": "Step",
+              "type": "integer"
+             },
+             "test": {
+              "anyOf": [
+               {
+                "description": "A ``ScoreRecord`` as a checkpoint manifest recorded it, passed through\n(``checkpoint-manifest-v1.json#/$defs/ScoreRecord``; ``services/reindex.py``,\n``services/checkpoints/lineage.py:_node``, ``services/tree.py:_test_record``).",
+                "properties": {
+                 "floor": {
+                  "anyOf": [
+                   {
+                    "type": "number"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ],
+                  "description": "Not required by the manifest schema.",
+                  "title": "Floor",
+                  "x-may-be-absent": true
+                 },
+                 "n": {
+                  "title": "N",
+                  "type": "integer"
+                 },
+                 "provider": {
+                  "anyOf": [
+                   {
+                    "type": "string"
+                   },
+                   {
+                    "type": "null"
+                   }
+                  ],
+                  "description": "Not required by the manifest schema.",
+                  "title": "Provider",
+                  "x-may-be-absent": true
+                 },
+                 "score": {
+                  "title": "Score",
+                  "type": "number"
+                 },
+                 "set": {
+                  "title": "Set",
+                  "type": "string"
+                 }
+                },
+                "required": [
+                 "set",
+                 "score",
+                 "n"
+                ],
+                "title": "CheckpointScoreRecord",
+                "type": "object"
+               },
+               {
+                "type": "null"
+               }
+              ]
+             },
+             "weights_sha256": {
+              "title": "Weights Sha256",
+              "type": "string"
+             }
+            },
+            "required": [
+             "name",
+             "run_id",
+             "step",
+             "domain",
+             "domain_state",
+             "domain_display",
+             "signal_source",
+             "parent",
+             "base_model",
+             "merged_adapter",
+             "weights_sha256",
+             "manifest_sha256",
+             "selector_hash",
+             "grader_hash",
+             "optimizer",
+             "test",
+             "retention",
+             "path",
+             "created_at"
+            ],
+            "title": "CheckpointIndexRow",
+            "type": "object"
+           },
+           "title": "Checkpoints",
+           "type": "array"
+          },
+          "count": {
+           "title": "Count",
+           "type": "integer"
+          },
+          "total": {
+           "title": "Total",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "checkpoints",
+          "count",
+          "total"
+         ],
+         "title": "Response List All Checkpoints Api V1 Checkpoints Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "detail": {
+           "items": {
+            "properties": {
+             "ctx": {
+              "title": "Context",
+              "type": "object"
+             },
+             "input": {
+              "title": "Input"
+             },
+             "loc": {
+              "items": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "integer"
+                }
+               ]
+              },
+              "title": "Location",
+              "type": "array"
+             },
+             "msg": {
+              "title": "Message",
+              "type": "string"
+             },
+             "type": {
+              "title": "Error Type",
+              "type": "string"
+             }
+            },
+            "required": [
+             "loc",
+             "msg",
+             "type"
+            ],
+            "title": "ValidationError",
+            "type": "object"
+           },
+           "title": "Detail",
+           "type": "array"
+          }
+         },
+         "title": "HTTPValidationError",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    }
+   }
+  },
+  "/api/v1/packs": {
+   "get": {
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "description": "``api/v1/endpoints/packs.py:list_packs``: the documentation twin of ``PackListing``\n(021 FT2), whose rows are ``packs/registry.py:payloads`` (``row.payload()``, as\n``pack_service.get``).",
+         "properties": {
+          "packs": {
+           "items": {
+            "description": "One pack version's registry line (``packs/registry.py:RegistryRow.payload``).\n\nThe answer of ``get_pack_version``, ``create_pack``, ``import_pack`` and ``clone_pack``, which\nall return ``pack_service.get`` unchanged.",
+            "properties": {
+             "created_at": {
+              "title": "Created At",
+              "type": "string"
+             },
+             "definition_sha256": {
+              "title": "Definition Sha256",
+              "type": "string"
+             },
+             "derived_from": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Derived From"
+             },
+             "domain": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Domain"
+             },
+             "is_example": {
+              "anyOf": [
+               {
+                "type": "boolean"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Is Example"
+             },
+             "name": {
+              "title": "Name",
+              "type": "string"
+             },
+             "pack_id": {
+              "title": "Pack Id",
+              "type": "string"
+             },
+             "parts_filled": {
+              "title": "Parts Filled",
+              "type": "integer"
+             },
+             "parts_total": {
+              "title": "Parts Total",
+              "type": "integer"
+             },
+             "prompt_count": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "null when unknown, never 0.",
+              "title": "Prompt Count"
+             },
+             "runs_using": {
+              "items": {
+               "type": "string"
+              },
+              "title": "Runs Using",
+              "type": "array"
+             },
+             "validity": {
+              "description": "A pack's validity verdict (``packs/validation.py:PackValidity.payload``).",
+              "properties": {
+               "missing_slots": {
+                "items": {
+                 "type": "string"
+                },
+                "title": "Missing Slots",
+                "type": "array"
+               },
+               "retention_floor_missing": {
+                "title": "Retention Floor Missing",
+                "type": "boolean"
+               },
+               "service_unavailable": {
+                "items": {
+                 "description": "One slot an absent service left unresolved (``packs/validation.py:PackValidity.payload``).",
+                 "properties": {
+                  "reason": {
+                   "title": "Reason",
+                   "type": "string"
+                  },
+                  "reference": {
+                   "title": "Reference",
+                   "type": "string"
+                  },
+                  "service": {
+                   "anyOf": [
+                    {
+                     "type": "string"
+                    },
+                    {
+                     "type": "null"
+                    }
+                   ],
+                   "title": "Service"
+                  },
+                  "slot": {
+                   "title": "Slot",
+                   "type": "string"
+                  }
+                 },
+                 "required": [
+                  "slot",
+                  "reference",
+                  "service",
+                  "reason"
+                 ],
+                 "title": "PackUnavailableSlot",
+                 "type": "object"
+                },
+                "title": "Service Unavailable",
+                "type": "array"
+               },
+               "state": {
+                "description": "valid | incomplete",
+                "title": "State",
+                "type": "string"
+               },
+               "unresolved": {
+                "items": {
+                 "description": "One unresolved slot (``packs/validation.py:PackValidity.payload``, ``unresolved``).",
+                 "properties": {
+                  "reason": {
+                   "title": "Reason",
+                   "type": "string"
+                  },
+                  "reference": {
+                   "title": "Reference",
+                   "type": "string"
+                  },
+                  "slot": {
+                   "title": "Slot",
+                   "type": "string"
+                  }
+                 },
+                 "required": [
+                  "slot",
+                  "reference",
+                  "reason"
+                 ],
+                 "title": "PackUnresolvedSlot",
+                 "type": "object"
+                },
+                "title": "Unresolved",
+                "type": "array"
+               }
+              },
+              "required": [
+               "state",
+               "missing_slots",
+               "unresolved",
+               "service_unavailable",
+               "retention_floor_missing"
+              ],
+              "title": "PackValidity",
+              "type": "object"
+             },
+             "version": {
+              "title": "Version",
+              "type": "string"
+             }
+            },
+            "required": [
+             "pack_id",
+             "version",
+             "name",
+             "domain",
+             "parts_filled",
+             "parts_total",
+             "prompt_count",
+             "runs_using",
+             "validity",
+             "derived_from",
+             "is_example",
+             "definition_sha256",
+             "created_at"
+            ],
+            "title": "PackRegistryRow",
+            "type": "object"
+           },
+           "title": "Packs",
+           "type": "array"
+          }
+         },
+         "required": [
+          "packs"
+         ],
+         "title": "PackListingDoc",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    }
+   }
+  },
+  "/api/v1/runs": {
+   "get": {
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "one of ['cancelled', 'completed', 'failed', 'pending', 'running']",
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "one of ['cancelled', 'completed', 'failed', 'pending', 'running']",
+       "title": "Status"
+      }
+     },
+     {
+      "description": "a name from GET /api/v1/run-types",
+      "in": "query",
+      "name": "run_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "a name from GET /api/v1/run-types",
+       "title": "Run Type"
+      }
+     },
+     {
+      "description": "also list archived runs (hidden by default)",
+      "in": "query",
+      "name": "include_archived",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "also list archived runs (hidden by default)",
+       "title": "Include Archived",
+       "type": "boolean"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "description": "``GET /api/v1/runs`` (``api/v1/endpoints/runs_index.py:list_runs``).",
+         "properties": {
+          "include_archived": {
+           "title": "Include Archived",
+           "type": "boolean"
+          },
+          "limit": {
+           "title": "Limit",
+           "type": "integer"
+          },
+          "offset": {
+           "title": "Offset",
+           "type": "integer"
+          },
+          "run_types": {
+           "items": {
+            "type": "string"
+           },
+           "title": "Run Types",
+           "type": "array"
+          },
+          "runs": {
+           "items": {
+            "description": "One run in the list (``api/v1/endpoints/runs_index.py:run_row``).",
+            "properties": {
+             "archived_at": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Archived At"
+             },
+             "created_at": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Created At"
+             },
+             "failure_code": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Failure Code"
+             },
+             "finished_at": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Finished At"
+             },
+             "last_step": {
+              "anyOf": [
+               {
+                "type": "integer"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Last Step"
+             },
+             "run_id": {
+              "title": "Run Id",
+              "type": "string"
+             },
+             "run_type": {
+              "title": "Run Type",
+              "type": "string"
+             },
+             "status": {
+              "title": "Status",
+              "type": "string"
+             },
+             "stop_reason": {
+              "anyOf": [
+               {
+                "type": "string"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "title": "Stop Reason"
+             }
+            },
+            "required": [
+             "run_id",
+             "status",
+             "run_type",
+             "created_at",
+             "finished_at",
+             "last_step",
+             "stop_reason",
+             "failure_code",
+             "archived_at"
+            ],
+            "title": "RunRow",
+            "type": "object"
+           },
+           "title": "Runs",
+           "type": "array"
+          },
+          "statuses": {
+           "items": {
+            "type": "string"
+           },
+           "title": "Statuses",
+           "type": "array"
+          },
+          "total": {
+           "title": "Total",
+           "type": "integer"
+          }
+         },
+         "required": [
+          "runs",
+          "total",
+          "limit",
+          "offset",
+          "include_archived",
+          "statuses",
+          "run_types"
+         ],
+         "title": "Response List Runs Api V1 Runs Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "properties": {
+          "detail": {
+           "items": {
+            "properties": {
+             "ctx": {
+              "title": "Context",
+              "type": "object"
+             },
+             "input": {
+              "title": "Input"
+             },
+             "loc": {
+              "items": {
+               "anyOf": [
+                {
+                 "type": "string"
+                },
+                {
+                 "type": "integer"
+                }
+               ]
+              },
+              "title": "Location",
+              "type": "array"
+             },
+             "msg": {
+              "title": "Message",
+              "type": "string"
+             },
+             "type": {
+              "title": "Error Type",
+              "type": "string"
+             }
+            },
+            "required": [
+             "loc",
+             "msg",
+             "type"
+            ],
+            "title": "ValidationError",
+            "type": "object"
+           },
+           "title": "Detail",
+           "type": "array"
+          }
+         },
+         "title": "HTTPValidationError",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    }
+   }
+  }
+ },
+ "ref": "HEAD",
+ "taken": "2026-12-02"
+}
