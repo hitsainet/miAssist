@@ -1,0 +1,241 @@
+{
+ "$id": "miassist.eval-bar/v2",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "if": {
+  "properties": {
+   "status": {
+    "const": "confirmed"
+   }
+  }
+ },
+ "properties": {
+  "approvals": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "approved_by": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "approved_on": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string"
+     },
+     "criterion": {
+      "enum": [
+       "success",
+       "first_useful_active",
+       "calls_reduction",
+       "cells"
+      ]
+     },
+     "criterion_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     "words": {
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "criterion",
+     "criterion_sha256",
+     "approved_by",
+     "approved_on",
+     "words"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "baseline_goal_set_sha256": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    }
+   ]
+  },
+  "baseline_report": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "cells": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "client": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "playbook": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "tier": {
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "playbook",
+     "client",
+     "tier"
+    ],
+    "type": "object"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "confirmed_on": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "criteria": {
+   "additionalProperties": false,
+   "properties": {
+    "calls_reduction": {
+     "additionalProperties": false,
+     "properties": {
+      "median_over": {
+       "const": "successes"
+      },
+      "min": {
+       "exclusiveMaximum": 1,
+       "exclusiveMinimum": 0,
+       "type": "number"
+      }
+     },
+     "required": [
+      "min",
+      "median_over"
+     ],
+     "type": "object"
+    },
+    "first_useful_active": {
+     "additionalProperties": false,
+     "properties": {
+      "lower_bound": {
+       "exclusiveMaximum": 1,
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "n": {
+       "minimum": 1,
+       "type": "integer"
+      },
+      "rule": {
+       "const": "wilson_lower_bound"
+      },
+      "seconds": {
+       "minimum": 1,
+       "type": "integer"
+      },
+      "z": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      }
+     },
+     "required": [
+      "rule",
+      "n",
+      "z",
+      "lower_bound",
+      "seconds"
+     ],
+     "type": "object"
+    },
+    "success": {
+     "additionalProperties": false,
+     "properties": {
+      "lower_bound": {
+       "exclusiveMaximum": 1,
+       "exclusiveMinimum": 0,
+       "type": "number"
+      },
+      "n": {
+       "minimum": 1,
+       "type": "integer"
+      },
+      "rule": {
+       "const": "wilson_lower_bound"
+      },
+      "z": {
+       "exclusiveMinimum": 0,
+       "type": "number"
+      }
+     },
+     "required": [
+      "rule",
+      "n",
+      "z",
+      "lower_bound"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "success",
+    "calls_reduction",
+    "first_useful_active"
+   ],
+   "type": "object"
+  },
+  "schema": {
+   "const": "miassist.eval-bar/v2"
+  },
+  "status": {
+   "enum": [
+    "provisional",
+    "confirmed",
+    "deferred"
+   ]
+  },
+  "words": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "required": [
+  "schema",
+  "status",
+  "criteria",
+  "cells",
+  "approvals",
+  "confirmed_on",
+  "words",
+  "baseline_report",
+  "baseline_goal_set_sha256"
+ ],
+ "then": {
+  "properties": {
+   "baseline_goal_set_sha256": {
+    "type": "string"
+   },
+   "baseline_report": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "confirmed_on": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "words": {
+    "minLength": 1,
+    "type": "string"
+   }
+  }
+ },
+ "type": "object"
+}
