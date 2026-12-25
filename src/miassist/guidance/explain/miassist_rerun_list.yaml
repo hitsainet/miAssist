@@ -1,0 +1,22 @@
+version: 1
+outcomes:
+  listed:
+    what_happened: miAssist listed what your link saved or checked before the ENH-018 fixes.
+    why_it_matters: Each item was judged by an older rule; its numbers may differ under the current one.
+    what_good_looks_like: Each item redone with the call shown beside it.
+    next_step: Take each suggested call, then ask again.
+  none:
+    what_happened: miAssist found nothing your link saved or checked before the ENH-018 fixes.
+    why_it_matters: Everything remembered for your link was judged by the current rules.
+    what_good_looks_like: An empty list.
+    next_step: Carry on.
+  not_remembered:
+    what_happened: There is nothing to list, because this connection has no personal link.
+    why_it_matters: miAssist keeps progress only for a personal link.
+    what_good_looks_like: Nothing to do.
+    next_step: Get a personal link if you want progress kept.
+  unavailable:
+    what_happened: The list could not be read, because the settings store is not answering right now.
+    why_it_matters: Nothing is lost; the list is read again when the store is back.
+    what_good_looks_like: A later try that lists your items.
+    next_step: Try again later.
