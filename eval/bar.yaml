@@ -1,0 +1,51 @@
+schema: miassist.eval-bar/v2
+status: provisional
+criteria:
+  success:
+    rule: wilson_lower_bound
+    n: 30
+    z: 1.645
+    lower_bound: 0.75
+  calls_reduction:
+    min: 0.5
+    median_over: successes
+  first_useful_active:
+    rule: wilson_lower_bound
+    n: 30
+    z: 1.645
+    lower_bound: 0.75
+    seconds: 600
+cells:
+- playbook: detector-probe
+  client: claude_code
+  tier: 1b
+- playbook: detector-probe
+  client: open_webui
+  tier: 1b
+- playbook: dataset
+  client: claude_code
+  tier: 1b
+- playbook: dataset
+  client: open_webui
+  tier: 1b
+- playbook: steering
+  client: claude_code
+  tier: 1b
+- playbook: steering
+  client: open_webui
+  tier: 1b
+approvals:
+- criterion: success
+  criterion_sha256: 6e0018d14227648eef77467a07ed35995edc100cf7716da160230fa7456be6b4
+  approved_by: Sean McIntyre
+  approved_on: '2026-12-16'
+  words: Yes. I accept your recommendations (bound 0.75, 27 of 30), 2026-12-16
+- criterion: first_useful_active
+  criterion_sha256: 4903744194939b24e72862e9ea3696c61afdce874d978365ecf813a75f3d9b6b
+  approved_by: Sean McIntyre
+  approved_on: '2026-12-16'
+  words: Yes. I accept your recommendations (bound 0.75, 27 of 30), 2026-12-16
+confirmed_on: null
+words: null
+baseline_report: null
+baseline_goal_set_sha256: null
